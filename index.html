@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>IdeaCheck — Validate your idea with real users in 24 hours</title>
+  <meta name="description" content="Built for indie developers & vibe coders. See how real people react to your product — before you spend weeks building something no one understands." />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23181e25'/%3E%3Cpath d='M8 17 l5 5 l12 -12.5' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='26.5' cy='26.5' r='5' fill='%23ea5ec1'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23181e25'/%3E%3Cpath d='M48 96 l28 28 l68 -72' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='148' cy='148' r='26' fill='%23ea5ec1'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#181e25" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / Twitter (use same brand mark on a light canvas) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IdeaCheck — Validate your idea with real users in 24 hours" />
+  <meta property="og:description" content="Built for indie developers & vibe coders. See how real people react to your product — before you spend weeks building something no one understands." />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23ffffff'/%3E%3Cg transform='translate(480 175)'%3E%3Crect width='240' height='240' rx='56' fill='%23181e25'/%3E%3Cpath d='M64 128 l38 38 l90 -96' stroke='%23ffffff' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='198' cy='198' r='34' fill='%23ea5ec1'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IdeaCheck — Validate your idea with real users in 24 hours" />
+  <meta name="twitter:description" content="Real user feedback for indie developers in 24 hours. No sign-ups, just email us your project." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&family=Poppins:wght@400;500;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============ Reset ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    :root {
+      /* Base */
+      --bg: #ffffff;
+      --bg-soft: #fafafa;
+      --bg-gray: #f2f3f5;
+      --bg-dark: #181e25;
+
+      /* Text */
+      --ink: #181e25;
+      --ink-2: #222222;
+      --muted: #45515e;
+      --faint: #8e8e93;
+      --white-80: rgba(255,255,255,0.8);
+      --white-60: rgba(255,255,255,0.6);
+
+      /* Borders */
+      --line: #e5e7eb;
+      --line-light: #f2f3f5;
+
+      /* Brand */
+      --brand-6: #1456f0;
+      --brand-00: #3daeff;
+      --brand-02: #ea5ec1;
+      --primary-500: #3b82f6;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --success-bg: #e8ffea;
+
+      /* Shadows (DESIGN.md §6) */
+      --shadow-sm: rgba(0,0,0,0.08) 0px 4px 6px;
+      --shadow-ambient: rgba(0,0,0,0.08) 0px 0px 22.576px;
+      --shadow-brand: rgba(44,30,116,0.16) 0px 0px 15px;
+      --shadow-brand-offset: rgba(44,30,116,0.11) 6.5px 2px 17.5px;
+      --shadow-elevated: rgba(36,36,36,0.08) 0px 12px 16px -4px;
+
+      /* Radii */
+      --r-4: 4px;
+      --r-8: 8px;
+      --r-12: 12px;
+      --r-13: 13px;
+      --r-16: 16px;
+      --r-20: 20px;
+      --r-24: 24px;
+      --r-pill: 9999px;
+
+      --container: 1240px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    ::selection { background: var(--brand-6); color: #fff; }
+
+    /* ============ Container ============ */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ============ Typography system (multi-font) ============ */
+    .display {
+      font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .display-lg { font-size: clamp(44px, 6.8vw, 80px); }
+    .display-md { font-size: clamp(32px, 4.2vw, 54px); }
+
+    .title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 31px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .sub-title {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1.5;
+    }
+    .feat-label {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .body-lg {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .body {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .caption {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--faint);
+    }
+    .label-sm {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .data {
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section heading alt (Roboto 32 / 0.88 tight) - MiniMax signature */
+    .h-alt {
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-size: clamp(26px, 2.4vw, 32px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+    }
+
+    /* ============ Buttons ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 11px 20px;
+      border-radius: var(--r-8);
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: #000;
+      box-shadow: var(--shadow-brand);
+    }
+
+    .btn-light {
+      background: #f0f0f0;
+      color: #333;
+    }
+    .btn-light:hover { background: #e5e7eb; }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+      border-radius: var(--r-12);
+    }
+
+    /* Pill nav button (9999px) */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      background: rgba(0,0,0,0.05);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .pill:hover { background: rgba(0,0,0,0.08); }
+    .pill.active {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+    .pill.active:hover { background: #000; }
+
+    /* Focus */
+    :focus-visible {
+      outline: 2px solid var(--primary-500);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ============ Nav ============ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .logo-mark {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: var(--bg-dark);
+      display: grid; place-items: center;
+      position: relative;
+    }
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      right: -2px; bottom: -2px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--brand-02);
+      border: 2px solid #fff;
+    }
+    .logo-mark svg { width: 16px; height: 16px; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      margin-left: 24px;
+      padding: 4px;
+      background: rgba(0,0,0,0.03);
+      border-radius: var(--r-pill);
+    }
+    .nav-tabs a {
+      padding: 7px 16px;
+      border-radius: var(--r-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .nav-tabs a:hover { color: var(--ink); background: rgba(0,0,0,0.04); }
+    .nav-tabs a.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .nav-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-email {
+      font-family: "Roboto", monospace;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: color 180ms ease;
+      letter-spacing: -0.005em;
+    }
+    .nav-email:hover { color: var(--ink); }
+
+    /* ============ Hero ============ */
+    .hero {
+      padding: 96px 0 80px;
+      background: var(--bg);
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: var(--r-pill);
+      background: var(--success-bg);
+      color: #0a6e2f;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #1fa05b;
+    }
+    .hero-badge .mono {
+      font-family: "Roboto", monospace;
+      font-weight: 600;
+      color: #0a6e2f;
+      opacity: 0.8;
+    }
+
+    .hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(44px, 6.6vw, 80px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 24px;
+      color: var(--ink-2);
+    }
+    .hero-h1 .tone-1 {
+      background: linear-gradient(92deg, var(--brand-6) 0%, var(--primary-500) 60%, var(--brand-02) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-family: "DM Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 40px;
+      max-width: 540px;
+    }
+    .hero-sub b { color: var(--ink); font-weight: 600; }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Roboto", monospace;
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: var(--r-8);
+      background: var(--bg-gray);
+      color: var(--muted);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .hero-mail:hover { background: var(--line); color: var(--ink); }
+    .hero-mail .lbl { color: var(--faint); }
+
+    .hero-stats {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 560px;
+    }
+    .hero-stats .stat .num {
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-stats .stat .num .unit {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--faint);
+      margin-left: 2px;
+    }
+    .hero-stats .stat .lbl {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* Hero visual: feedback cards — vertical zigzag stack (stable, no overlap) */
+    .hero-vis {
+      width: 100%;
+      max-width: 460px;
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .vis-card {
+      position: relative;
+      border-radius: var(--r-20);
+      padding: 18px 20px;
+      background: #fff;
+      box-shadow: var(--shadow-brand-offset), var(--shadow-sm);
+      font-family: "DM Sans", sans-serif;
+      transition: transform 280ms ease, box-shadow 280ms ease;
+      width: 100%;
+    }
+    .vis-card:hover { transform: translateY(-2px); }
+
+    .vis-card .who {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .vis-card .who .avatar {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+    .vis-card .who .tag {
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-gray);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .vis-card .quote {
+      font-size: 14.5px;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Zigzag offsets: each card alternates left/right, fixed widths so text never crams */
+    .vis-1 {
+      align-self: flex-start;
+      width: 92%;
+      background: linear-gradient(155deg, #fff 0%, #effbf2 100%);
+      border: 1px solid #c9ebd3;
+    }
+    .vis-1 .avatar { background: #16a34a; }
+    .vis-1 .tag { background: #dcf5e3; color: #166534; }
+
+    .vis-2 {
+      align-self: flex-end;
+      width: 86%;
+      background: linear-gradient(155deg, #fff 0%, #fff6fd 100%);
+      border: 1px solid #fce4f4;
+    }
+    .vis-2 .avatar { background: var(--brand-02); }
+    .vis-2 .tag { background: #fde7f4; color: #b43a8d; }
+
+    .vis-3 {
+      align-self: flex-start;
+      width: 94%;
+      background: linear-gradient(155deg, #fff 0%, #eef4ff 100%);
+      border: 1px solid #dbe6ff;
+    }
+    .vis-3 .avatar { background: var(--primary-500); }
+    .vis-3 .tag { background: #dbeafe; color: #1d4ed8; }
+
+    .vis-4 {
+      align-self: flex-end;
+      width: 82%;
+      background: linear-gradient(155deg, #fff 0%, #fff8ed 100%);
+      border: 1px solid #ffe7bf;
+    }
+    .vis-4 .avatar { background: #f59e0b; }
+    .vis-4 .tag { background: #fef3c7; color: #92400e; }
+
+    /* ============ Section rhythm ============ */
+    section { padding: 96px 0; position: relative; }
+
+    .section-head {
+      margin-bottom: 56px;
+      max-width: 780px;
+    }
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-head .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand-6);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .section-head .eyebrow::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--brand-6);
+    }
+    .section-head h2 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink-2);
+    }
+    .section-head .lead {
+      font-family: "DM Sans", sans-serif;
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ============ Positioning / Pain / Solution (product card matrix 3 col) ============ */
+    .matrix-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      border-radius: var(--r-24);
+      padding: 32px;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: transform 320ms ease, box-shadow 320ms ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-brand);
+    }
+    .product-card .pc-tag {
+      font-family: "Roboto", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .product-card .pc-tag .num {
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 11px;
+    }
+    .product-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+    }
+    .product-card .pc-body {
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.86);
+      margin: 0 0 auto;
+    }
+    .product-card .pc-body strong { color: #fff; font-weight: 600; }
+    .product-card .pc-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .product-card .pc-list li {
+      font-family: "DM Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.92);
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .product-card .pc-list li::before {
+      content: "→";
+      color: #fff;
+      font-weight: 600;
+      flex: none;
+    }
+
+    .pc-1 { background: linear-gradient(155deg, #6d4aff 0%, #ea5ec1 100%); }
+    .pc-2 { background: linear-gradient(155deg, #ff6a5b 0%, #ff8a3d 50%, #ffba5b 100%); }
+    .pc-3 { background: linear-gradient(155deg, #1456f0 0%, #3daeff 100%); }
+
+    /* ============ How it works (3 steps horizontal) ============ */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: 16.67%;
+      right: 16.67%;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, var(--line) 0, var(--line) 8px, transparent 8px, transparent 16px);
+      z-index: 0;
+    }
+    .step-card {
+      background: #fff;
+      border-radius: var(--r-16);
+      padding: 32px 28px;
+      border: 1px solid var(--line-light);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--ink-2);
+      margin: -60px 0 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num sup {
+      font-size: 11px;
+      color: var(--faint);
+      margin-left: 2px;
+      font-weight: 500;
+    }
+    .step-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      color: var(--ink-2);
+    }
+    .step-card p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ============ Deliverables (AI-product 4-col matrix) ============ */
+    .deliver-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .deliver-head .lead-note {
+      max-width: 420px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .deliver-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .deliver-card {
+      background: #fff;
+      border-radius: var(--r-13);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line-light);
+      transition: transform 240ms ease, box-shadow 240ms ease;
+    }
+    .deliver-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-elevated);
+    }
+    .deliver-card .icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-12);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: var(--bg-gray);
+    }
+    .deliver-card .icon-wrap svg { width: 24px; height: 24px; }
+    .deliver-card:nth-child(1) .icon-wrap { background: #fde7f4; }
+    .deliver-card:nth-child(1) .icon-wrap svg { color: #b43a8d; }
+    .deliver-card:nth-child(2) .icon-wrap { background: #e0f2fe; }
+    .deliver-card:nth-child(2) .icon-wrap svg { color: var(--brand-6); }
+    .deliver-card:nth-child(3) .icon-wrap { background: #f3e8ff; }
+    .deliver-card:nth-child(3) .icon-wrap svg { color: #7c3aed; }
+    .deliver-card:nth-child(4) .icon-wrap { background: #fef3c7; }
+    .deliver-card:nth-child(4) .icon-wrap svg { color: #b45309; }
+
+    .deliver-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin: 0 0 8px;
+      color: var(--ink-2);
+    }
+    .deliver-card p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ============ Summary (light gray cards, 4 col) ============ */
+    .summary-wrap {
+      background: var(--bg-gray);
+      border-radius: var(--r-24);
+      padding: 48px;
+    }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .summary-head h3 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink-2);
+    }
+    .summary-head .note {
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      color: var(--faint);
+      font-style: italic;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .summary-card {
+      background: #fff;
+      border-radius: var(--r-13);
+      padding: 22px 20px;
+      border: 1px solid var(--line-light);
+    }
+    .summary-card .idx {
+      font-family: "Roboto", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--faint);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .summary-card h4 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 15.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .summary-card p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ============ Why us (single wide brand-glow card, narrative) ============ */
+    .why-card {
+      background: #fff;
+      border-radius: var(--r-24);
+      padding: 64px;
+      box-shadow: var(--shadow-brand);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::before {
+      content: "";
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20,86,240,0.10), transparent 70%);
+      pointer-events: none;
+    }
+    .why-card::after {
+      content: "";
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234,94,193,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .why-inner {
+      position: relative;
+      max-width: 720px;
+    }
+    .why-inner .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand-6);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .why-inner .eyebrow::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--brand-6);
+    }
+    .why-inner h2 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink-2);
+      margin: 0 0 28px;
+    }
+    .why-inner p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .why-inner p.strong-line {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .why-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 28px;
+    }
+    .why-badges .b {
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-gray);
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .why-badges .b.strike { text-decoration: line-through; text-decoration-color: rgba(69,81,94,0.5); }
+
+    .why-asks {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .why-asks li {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(19px, 1.8vw, 22px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .why-asks li::before {
+      content: "→";
+      color: var(--brand-6);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      flex: none;
+    }
+
+    /* ============ Trust (quote band) ============ */
+    .trust {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+    .trust-card {
+      background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-24);
+      padding: 64px 56px;
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow-ambient);
+    }
+    .trust-mark {
+      font-family: "Outfit", sans-serif;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--brand-6);
+      margin-bottom: 20px;
+    }
+    .trust-card p {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink-2);
+      margin: 0 0 32px;
+    }
+    .trust-card .sig {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      color: var(--faint);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .trust-card .sig b { color: var(--ink); font-weight: 600; }
+
+    /* ============ Final CTA (big gradient panel — center stage of the whole page) ============ */
+    .final {
+      padding: 80px 0 120px;
+    }
+    .final-panel {
+      border-radius: var(--r-24);
+      padding: 80px 64px;
+      background: linear-gradient(135deg, #1456f0 0%, #6d4aff 55%, #ea5ec1 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-brand);
+    }
+    .final-panel::before {
+      content: "";
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .final-panel::after {
+      content: "";
+      position: absolute;
+      bottom: -180px; left: -120px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .final-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .final-eyebrow {
+      font-family: "Roboto", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .final-eyebrow::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: final-pulse 2s ease-in-out infinite;
+    }
+    @keyframes final-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+      50% { opacity: 0.7; transform: scale(1.3); box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+    }
+    .final-inner h2 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 500;
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      max-width: 18ch;
+    }
+    .final-inner .final-sub {
+      font-family: "DM Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.88);
+      max-width: 600px;
+      margin: 0 0 48px;
+    }
+
+    /* 3 steps row — semi-transparent glass cards sitting on the gradient */
+    .final-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 44px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+      counter-reset: final-step;
+    }
+    .final-steps li {
+      counter-increment: final-step;
+      padding: 24px 22px 22px;
+      border-radius: var(--r-16);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+      text-align: left;
+      position: relative;
+    }
+    .final-steps li::before {
+      content: counter(final-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink-2);
+      font-family: "Roboto", sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .final-steps .step-h {
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.005em;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+    .final-steps .step-p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.78);
+      margin: 0;
+    }
+    .final-steps .step-p .mono {
+      font-family: "Roboto", monospace;
+      color: #ffffff;
+      font-size: 13px;
+      background: rgba(255,255,255,0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .final-steps .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .final-steps .step-list li {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.88);
+      display: flex;
+      gap: 8px;
+      padding: 0;
+      background: none;
+      border: none;
+      backdrop-filter: none;
+      counter-increment: none;
+    }
+    .final-steps .step-list li::before {
+      content: "•";
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      margin-bottom: 0;
+      width: auto;
+      height: auto;
+      background: none;
+      display: inline;
+    }
+
+    /* Primary CTA — big white pill, obviously the action */
+    .final-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 32px;
+      border-radius: var(--r-pill);
+      background: #ffffff;
+      color: var(--ink-2);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.005em;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 12px 32px -10px rgba(0,0,0,0.25);
+    }
+    .final-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -12px rgba(0,0,0,0.35);
+    }
+    .final-cta .arrow {
+      font-family: "DM Sans", sans-serif;
+      transition: transform 200ms ease;
+    }
+    .final-cta:hover .arrow { transform: translateX(3px); }
+
+    .final-fallback {
+      margin-top: 20px;
+      font-family: "Roboto", monospace;
+      font-size: 13px;
+      color: rgba(255,255,255,0.78);
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+    }
+    .final-fallback .lbl {
+      color: rgba(255,255,255,0.55);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .final-fallback a {
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      transition: border-color 180ms ease;
+    }
+    .final-fallback a:hover { border-bottom-color: #fff; }
+
+    .final-note {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-family: "DM Sans", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+    }
+
+    /* ============ Footer (dark) ============ */
+    footer {
+      background: var(--bg-dark);
+      color: var(--white-80);
+      padding: 72px 0 40px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .foot-brand .logo-text { color: #fff; }
+    .foot-brand p {
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--white-60);
+      margin: 16px 0 0;
+      max-width: 320px;
+    }
+    .foot-col h5 {
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: #fff;
+      margin: 0 0 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .foot-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .foot-col ul a {
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      color: var(--white-80);
+      transition: color 180ms ease;
+    }
+    .foot-col ul a:hover { color: #fff; }
+    .foot-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12.5px;
+      color: var(--white-60);
+    }
+    .foot-bottom .mono {
+      font-family: "Roboto", monospace;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ============ Responsive (DESIGN.md: 768 / 1024) ============ */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-vis { display: none; }
+      .matrix-3 { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+      .deliver-grid { grid-template-columns: 1fr 1fr; }
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .final-inner { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .nav-email { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      section { padding: 64px 0; }
+      .hero { padding: 56px 0 48px; }
+      .nav-inner { height: 60px; gap: 12px; }
+      .nav-tabs { display: none; }
+
+      .hero-h1 { font-size: clamp(34px, 9vw, 44px); letter-spacing: -0.02em; }
+      .hero-sub { font-size: 15.5px; margin-bottom: 28px; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+      .hero-stats .stat .num { font-size: 26px; }
+      .hero-stats .stat .num .unit { font-size: 14px; }
+      .hero-stats .stat .lbl { font-size: 12px; }
+
+      .section-head { margin-bottom: 40px; }
+      .section-head h2 { font-size: 28px; }
+      .section-head .lead { font-size: 15.5px; }
+
+      .matrix-3 { grid-template-columns: 1fr; gap: 14px; }
+      .product-card { padding: 26px; min-height: 0; }
+      .product-card h3 { font-size: 24px; }
+
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+      .step-card { padding: 24px; }
+
+      .deliver-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .deliver-card { padding: 20px 18px; }
+      .deliver-card h3 { font-size: 16px; }
+      .deliver-card p { font-size: 13px; }
+      .deliver-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+
+      .summary-wrap { padding: 28px 20px; border-radius: var(--r-20); }
+      .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+      .summary-head h3 { font-size: 22px; }
+
+      .why-card { padding: 36px 28px; border-radius: var(--r-20); }
+      .why-inner h2 { font-size: 26px; }
+      .why-inner p { font-size: 16px; }
+      .why-asks li { font-size: 18px; }
+
+
+      .trust-card { padding: 40px 28px; border-radius: var(--r-20); }
+      .trust-card p { font-size: 20px; }
+      .trust-mark { font-size: 36px; }
+
+      .final { padding: 56px 0 80px; }
+      .final-panel { padding: 48px 26px 44px; border-radius: var(--r-20); }
+      .final-inner h2 { font-size: 28px; max-width: 100%; margin-bottom: 14px; }
+      .final-inner .final-sub { font-size: 15.5px; margin-bottom: 36px; }
+      .final-steps { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+      .final-steps li { padding: 20px 20px 18px; }
+      .final-cta { width: 100%; justify-content: center; padding: 16px 24px; font-size: 15.5px; }
+      .final-fallback { font-size: 12.5px; flex-direction: column; gap: 4px; }
+      .final-note { font-size: 13px; margin-top: 28px; padding-top: 22px; }
+
+      footer { padding: 48px 0 32px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 32px; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .deliver-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ Nav ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="IdeaCheck">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12.5 l3.5 3.5 l8.5 -9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="logo-text">IdeaCheck</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary">
+        <a href="#" class="active">Validation</a>
+        <a href="#how">How it works</a>
+        <a href="#deliver">Deliverables</a>
+        <a href="#why">Why us</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="mailto:zysong41@gmail.com?subject=IdeaCheck%20%E2%80%94%20Start%20my%20project&body=Hi%20IdeaCheck%2C%0A%0AI%27m%20working%20on%20a%20side%20project%20and%20want%20to%20see%20how%20real%20users%20react%20before%20spending%20more%20time%20on%20it.%0A%0AHere%27s%20my%20project%3A%0A-%20Project%20link%3A%0A-%20What%20it%20does%20%281%E2%80%932%20sentences%29%3A%0A-%20Who%20it%27s%20for%20%28optional%29%3A%0A%0AHappy%20to%20hear%20what%20kind%20of%20testing%20setup%20you%27d%20recommend%20and%20what%20it%20might%20cost.%0A%0AThanks%21%0A" class="nav-email">zysong41@gmail.com</a>
+        <a href="#cta" class="btn btn-dark">Get feedback</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 1. Hero ============ -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Accepting new projects
+          <span class="mono">· 24h</span>
+        </span>
+
+        <h1 class="hero-h1">
+          Validate your idea with <span class="tone-1">real users</span> in 24 hours.
+        </h1>
+
+        <p class="hero-sub">
+          Built for <b>indie developers</b> and <b>vibe coders</b>. See how real people react to your product — before you spend weeks building something no one understands.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#cta" class="btn btn-dark btn-lg">Get feedback →</a>
+          <a href="mailto:zysong41@gmail.com?subject=IdeaCheck%20%E2%80%94%20Start%20my%20project&body=Hi%20IdeaCheck%2C%0A%0AI%27m%20working%20on%20a%20side%20project%20and%20want%20to%20see%20how%20real%20users%20react%20before%20spending%20more%20time%20on%20it.%0A%0AHere%27s%20my%20project%3A%0A-%20Project%20link%3A%0A-%20What%20it%20does%20%281%E2%80%932%20sentences%29%3A%0A-%20Who%20it%27s%20for%20%28optional%29%3A%0A%0AHappy%20to%20hear%20what%20kind%20of%20testing%20setup%20you%27d%20recommend%20and%20what%20it%20might%20cost.%0A%0AThanks%21%0A" class="hero-mail"><span class="lbl">email</span>zysong41@gmail.com</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">24<span class="unit">h</span></div>
+            <div class="lbl">Turnaround</div>
+          </div>
+          <div class="stat">
+            <div class="num">5<span class="unit">–10</span></div>
+            <div class="lbl">Real users per test</div>
+          </div>
+          <div class="stat">
+            <div class="num">100<span class="unit">%</span></div>
+            <div class="lbl">Unfiltered reactions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual: stylized feedback cards (no product screenshots, pure DM Sans typography) -->
+      <div class="hero-vis" aria-hidden="true">
+        <div class="vis-card vis-1">
+          <div class="who">
+            <span class="avatar">AK</span>
+            Alex K. <span class="tag">Positive</span>
+          </div>
+          <div class="quote">"Oh wait… this is actually useful."</div>
+        </div>
+
+        <div class="vis-card vis-2">
+          <div class="who">
+            <span class="avatar">PR</span>
+            Priya R. <span class="tag">Preference</span>
+          </div>
+          <div class="quote">"This feels way simpler than other tools."</div>
+        </div>
+
+        <div class="vis-card vis-3">
+          <div class="who">
+            <span class="avatar">MC</span>
+            Mei C. <span class="tag">Paying</span>
+          </div>
+          <div class="quote">"I'd probably pay for this if it fits my workflow."</div>
+        </div>
+
+        <div class="vis-card vis-4">
+          <div class="who">
+            <span class="avatar">JT</span>
+            Jon T. <span class="tag">Friction</span>
+          </div>
+          <div class="quote">"Wait… what am I supposed to do here?"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2+3+4. Who / Pain / Solution — product card matrix ============ -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The premise</span>
+        <h2>Three questions every indie dev should ask — before they build more.</h2>
+        <p class="lead">We help you answer them with real, unfiltered user reactions instead of guesses.</p>
+      </div>
+
+      <div class="matrix-3">
+        <!-- Card 1: Positioning (Who it's for) -->
+        <article class="product-card pc-1">
+          <div class="pc-tag"><span class="num">01</span> Positioning</div>
+          <h3>Built for indie developers &amp; vibe coders.</h3>
+          <p class="pc-body">
+            You move fast. You build ideas quickly. But the real question is —
+          </p>
+          <ul class="pc-list">
+            <li>Do people understand what you built?</li>
+            <li>Would anyone actually use it?</li>
+            <li>Would anyone pay for it?</li>
+          </ul>
+        </article>
+
+        <!-- Card 2: The pain -->
+        <article class="product-card pc-2">
+          <div class="pc-tag"><span class="num">02</span> The Pain</div>
+          <h3>Most indie devs don't fail because they can't build.</h3>
+          <p class="pc-body">
+            They fail because they build <strong>without real user feedback</strong>.
+            You might have a great idea — but without real users, it's just a guess.
+            And <strong>guessing costs time</strong>.
+          </p>
+        </article>
+
+        <!-- Card 3: The solution -->
+        <article class="product-card pc-3">
+          <div class="pc-tag"><span class="num">03</span> The Fix</div>
+          <h3>Real users. Real reactions. In 24 hours.</h3>
+          <p class="pc-body">
+            Within 24 hours, you will see:
+          </p>
+          <ul class="pc-list">
+            <li>how they react when they first see it</li>
+            <li>where they get confused</li>
+            <li>whether they would actually use it</li>
+            <li>whether they're willing to pay</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. How it works ============ -->
+  <section id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps. No setup. Results in a day.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1<sup>/3</sup></div>
+          <h3>Send us your product</h3>
+          <p>Website, landing page, or prototype. A link is all we need to start.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2<sup>/3</sup></div>
+          <h3>We recruit 5–10 real users</h3>
+          <p>Matched to your profile. They try your product the way real people would.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3<sup>/3</sup></div>
+          <h3>You receive the output</h3>
+          <p>Real user recordings, raw feedback from a Google Form, and a simple insight summary.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Deliverables (4-col product matrix) ============ -->
+  <section id="deliver">
+    <div class="container">
+      <div class="deliver-head">
+        <div>
+          <span class="eyebrow" style="display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500; color:var(--brand-6); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.08em;">What you get</span>
+          <h2 style="font-family:'Outfit',sans-serif; font-weight:500; font-size:clamp(30px,4vw,48px); line-height:1.15; letter-spacing:-0.02em; margin:0; color:var(--ink-2);">You don't just get feedback — you see how users experience your product.</h2>
+        </div>
+        <p class="lead-note">A shared folder with everything organized. Recordings, raw forms, notes — one link, clearly structured.</p>
+      </div>
+
+      <div class="deliver-grid">
+        <article class="deliver-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3V8z" fill="currentColor" stroke="none"/><path d="M8 22h8"/></svg>
+          </div>
+          <h3>Real user screen recordings</h3>
+          <p>See exactly what they clicked, paused on, and gave up on.</p>
+        </article>
+        <article class="deliver-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </div>
+          <h3>Honest, unfiltered reactions</h3>
+          <p>No coaching. No "right answers." Just what users actually thought.</p>
+        </article>
+        <article class="deliver-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Individual user responses</h3>
+          <p>Separate per-user feedback — so you can spot patterns or outliers.</p>
+        </article>
+        <article class="deliver-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          </div>
+          <h3>Shared folder, organized</h3>
+          <p>Recordings, forms, notes — one link, clearly structured.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. Summary (light gray wrap, 4 col) ============ -->
+  <section>
+    <div class="container">
+      <div class="summary-wrap">
+        <div class="summary-head">
+          <h3>Plus a simple summary — no long reports.</h3>
+          <span class="note">Just what actually matters.</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="idx">01 / Problems</span>
+            <h4>Top problems users encountered</h4>
+            <p>The friction points that showed up across multiple users.</p>
+          </div>
+          <div class="summary-card">
+            <span class="idx">02 / Confusion</span>
+            <h4>What confused them most</h4>
+            <p>Moments where users hesitated, misunderstood, or got stuck.</p>
+          </div>
+          <div class="summary-card">
+            <span class="idx">03 / Retention</span>
+            <h4>Whether they'd continue using it</h4>
+            <p>Clear signal on whether it passes the "second session" test.</p>
+          </div>
+          <div class="summary-card">
+            <span class="idx">04 / Revenue</span>
+            <h4>Signal on willingness to pay</h4>
+            <p>If they'd pay — how much, and what it would take to convert them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. Why us (single brand-glow narrative card) ============ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-card">
+        <div class="why-inner">
+          <span class="eyebrow">Why us</span>
+          <h2>Why not just use traditional user testing platforms?</h2>
+          <p>Because those products are built for company teams:</p>
+          <div class="why-badges">
+            <span class="b strike">Expensive</span>
+            <span class="b strike">Complex workflows</span>
+            <span class="b strike">Steep onboarding</span>
+          </div>
+
+          <p>What you actually need is simple:</p>
+          <ul class="why-asks">
+            <li>Does anyone get it?</li>
+            <li>Would anyone use it?</li>
+            <li>Is this worth continuing?</li>
+          </ul>
+
+          <p>That's the stage we focus on.</p>
+          <p class="strong-line">Faster. Simpler. More direct.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. Trust (quote card) ============ -->
+  <section class="trust">
+    <div class="container">
+      <div class="trust-card">
+        <div class="trust-mark" aria-hidden="true">“</div>
+        <p>We are indie developers too. We've built projects without users. We've guessed. We've wasted time. This exists to fix that.</p>
+        <div class="sig">— IdeaCheck, <b>by indie makers for indie makers</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. Final CTA (all closing actions live here) ============ -->
+  <section class="final" id="cta">
+    <div class="container">
+      <div class="final-panel">
+        <div class="final-inner">
+          <span class="final-eyebrow">How to start</span>
+          <h2>Don't build blindly. See how real users react first.</h2>
+          <p class="final-sub">No sign-ups, no dashboards. Just send us an email with your project — we'll take it from there.</p>
+
+          <ol class="final-steps">
+            <li>
+              <p class="step-h">Email us</p>
+              <p class="step-p">Send a quick note to <span class="mono">zysong41@gmail.com</span> with your project link and a short description.</p>
+            </li>
+            <li>
+              <p class="step-h">Get a plan</p>
+              <p class="step-p">We'll reply with a simple plan, timeline, and price — usually within a few hours.</p>
+            </li>
+            <li>
+              <p class="step-h">We run the test</p>
+              <p class="step-p">Once confirmed, we recruit real users and deliver:</p>
+              <ul class="step-list">
+                <li>Screen recordings</li>
+                <li>Raw, honest feedback</li>
+                <li>A simple summary</li>
+              </ul>
+            </li>
+          </ol>
+
+          <a href="mailto:zysong41@gmail.com?subject=IdeaCheck%20%E2%80%94%20Start%20my%20project&body=Hi%20IdeaCheck%2C%0A%0AI%27m%20working%20on%20a%20side%20project%20and%20want%20to%20see%20how%20real%20users%20react%20before%20spending%20more%20time%20on%20it.%0A%0AHere%27s%20my%20project%3A%0A-%20Project%20link%3A%0A-%20What%20it%20does%20%281%E2%80%932%20sentences%29%3A%0A-%20Who%20it%27s%20for%20%28optional%29%3A%0A%0AHappy%20to%20hear%20what%20kind%20of%20testing%20setup%20you%27d%20recommend%20and%20what%20it%20might%20cost.%0A%0AThanks%21%0A" class="final-cta">
+            Start your project over email <span class="arrow">→</span>
+          </a>
+
+          <div class="final-fallback">
+            <span class="lbl">Or reach us directly</span>
+            <a href="mailto:zysong41@gmail.com">zysong41@gmail.com</a>
+          </div>
+
+          <p class="final-note">We're in early access — simple pricing for indie projects.<br>Tell us what you're building, and we'll send a quick quote.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer (dark) ============ -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 12.5 l3.5 3.5 l8.5 -9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </span>
+            <span class="logo-text">IdeaCheck</span>
+          </a>
+          <p>Real user feedback for indie developers and vibe coders. Validate before you build more.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Product</h5>
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#deliver">Deliverables</a></li>
+            <li><a href="#why">Why IdeaCheck</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Process</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:zysong41@gmail.com">zysong41@gmail.com</a></li>
+            <li><a href="#cta">Get feedback</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 IdeaCheck — validate before you build.</span>
+        <span class="mono">v1.0 / accepting projects</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function submitEmail(e, where) {
+      e.preventDefault();
+      const form = e.target;
+      const email = form.querySelector('input[name="email"]').value.trim();
+      if (!email) return false;
+      const subject = encodeURIComponent("IdeaCheck — Start my project");
+      const body = encodeURIComponent(
+        "Hi IdeaCheck,\n\n" +
+        "I'm working on a side project and want to see how real users react before spending more time on it.\n\n" +
+        "Here's my project:\n" +
+        "- Project link:\n" +
+        "- What it does (1–2 sentences):\n" +
+        "- Who it's for (optional):\n\n" +
+        "Happy to hear what kind of testing setup you'd recommend and what it might cost.\n\n" +
+        "Thanks!\n" +
+        "— " + email
+      );
+      window.location.href = "mailto:zysong41@gmail.com?subject=" + subject + "&body=" + body;
+      return false;
+    }
+  </script>
+
+</body>
+</html>
